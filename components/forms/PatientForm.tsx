@@ -56,7 +56,10 @@ const PatientForm = () => {
         <p className="text-dark">Scheduling your first appointment </p>
       </section>
 
-      <CustomFormField control={form.control} />
+     <CustomFormField
+  control={form.control}
+  name="username"
+/>
     </form>
   );
 };

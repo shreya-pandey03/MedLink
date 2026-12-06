@@ -16,15 +16,21 @@ import {
   InputGroupTextarea,
 } from "@/components/ui/input-group";
 
-interface CustomProps {
-  control: Control<any>;
+import type { FieldPath, FieldValues } from "react-hook-form";
+
+interface CustomProps<T extends FieldValues> {
+  control: Control<T>;
+  name: FieldPath<T>;
 }
 
-const CustomFormField = ({ control }: CustomProps) => {
+const CustomFormField = <T extends FieldValues>({
+  control,
+  name,
+}: CustomProps<T>) => {
   return (
     <FieldGroup>
       <Controller
-        name="username"
+        name={name}
         control={control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
