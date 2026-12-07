@@ -3,7 +3,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import * as z from "zod";
+
 import { Button } from "@/components/ui/button";
+
 import {
   Field,
   FieldDescription,
@@ -11,13 +13,16 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+
 import { Input } from "@/components/ui/input";
+
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupText,
   InputGroupTextarea,
 } from "@/components/ui/input-group";
+
 import CustomFormField from "../CustomFormField";
 
 const formSchema = z.object({
@@ -39,7 +44,6 @@ const PatientForm = () => {
     },
   });
 
-  
   function onSubmit(data: z.infer<typeof formSchema>) {
     // Do something with the form values.
     console.log(data);
@@ -52,14 +56,11 @@ const PatientForm = () => {
       className="space-y-6 flex-1"
     >
       <section className="mb-12 space-y-4">
-        <h1 className="header">Hi there </h1>
+        <h1 className="header">Hi there...</h1>
         <p className="text-dark">Scheduling your first appointment </p>
       </section>
 
-     <CustomFormField
-  control={form.control}
-  name="username"
-/>
+      <CustomFormField control={form.control} name="username" />
     </form>
   );
 };
