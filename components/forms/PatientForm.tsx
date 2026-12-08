@@ -25,6 +25,10 @@ import {
 
 import CustomFormField from "../CustomFormField";
 
+export enum FormFieldType {
+  INPUT = "input",
+}
+
 const formSchema = z.object({
   username: z
     .string()
@@ -60,8 +64,17 @@ const PatientForm = () => {
         <p className="text-dark">Scheduling your first appointment </p>
       </section>
 
-      <CustomFormField control={form.control} name="username" />
+      <CustomFormField
+        fieldType={FormFieldType.INPUT}
+        control={form.control}
+        name="username"
+        label ="Full Name"
+        placeholder="Enter your full name"
+        iconSrc="/assets/icons/user.svg"
+        iconAlt="User Icon"
+      />
     </form>
   );
 };
+
 export default PatientForm;

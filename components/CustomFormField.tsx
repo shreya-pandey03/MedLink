@@ -19,14 +19,29 @@ import {
 
 import type { FieldPath, FieldValues } from "react-hook-form";
 
+type FormFieldType =
+  | "input"
+  | "textarea"
+  | "phoneInput"
+  | "checkbox"
+  | "datePicker"
+  | "select"
+  | "skeleton";
+
 interface CustomProps<T extends FieldValues> {
   control: Control<T>;
   name: FieldPath<T>;
+  fieldType: FormFieldType;
+  label: string;
+  placeholder?: string;
+  iconSrc?: string;
+  iconAlt?: string;
 }
 
 const CustomFormField = <T extends FieldValues>({
   control,
   name,
+  fieldType,
 }: CustomProps<T>) => {
   return (
     <FieldGroup>
