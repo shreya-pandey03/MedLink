@@ -5,7 +5,6 @@ import { Controller, useForm } from "react-hook-form";
 import * as z from "zod";
 
 import { Button } from "@/components/ui/button";
-
 import {
   Field,
   FieldDescription,
@@ -25,6 +24,12 @@ import CustomFormField from "../CustomFormField";
 
 export enum FormFieldType {
   INPUT = "input",
+  CHEAKBOX = "checkbox",
+  TEXTAREA = "textarea",
+  PHONE_INPUT = "phoneInput",
+  DATE_PICKER = "datePicker",
+  SELECT = "select",
+  SKELETON = "skeleton",
 }
 
 const formSchema = z.object({
@@ -37,7 +42,7 @@ const formSchema = z.object({
       "Username can only contain letters, numbers, and underscores.",
     ),
 });
-
+ 
 const PatientForm = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -71,6 +76,7 @@ const PatientForm = () => {
         iconSrc="/assets/icons/user.svg"
         iconAlt="User Icon"
       />
+
     </form>
   );
 };
