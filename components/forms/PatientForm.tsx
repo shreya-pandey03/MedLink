@@ -1,36 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-
-import { Input } from "@/components/ui/input";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupText,
-  InputGroupTextarea,
-} from "@/components/ui/input-group";
-import CustomFormField from "../CustomFormField";
-
-export enum FormFieldType {
-  INPUT = "input",
-  CHEAKBOX = "checkbox",
-  TEXTAREA = "textarea",
-  PHONE_INPUT = "phoneInput",
-  DATE_PICKER = "datePicker",
-  SELECT = "select",
-  SKELETON = "skeleton",
-}
+import CustomFormField, { FormFieldType } from "../CustomFormField";
+import { Button } from "../ui/button";
+import { Form } from "../ui/form";
 
 const formSchema = z.object({
   username: z
@@ -42,7 +18,7 @@ const formSchema = z.object({
       "Username can only contain letters, numbers, and underscores.",
     ),
 });
- 
+
 const PatientForm = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -52,32 +28,34 @@ const PatientForm = () => {
   });
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    // Do something with the form values.
     console.log(data);
   }
 
   return (
-    <form
-      id="form-rhf-input"
-      onSubmit={form.handleSubmit(onSubmit)}
-      className="space-y-6 flex-1"
-    >
-      <section className="mb-12 space-y-4">
-        <h1 className="header">Hi there...</h1>
-        <p className="text-dark">Scheduling your first appointment </p>
-      </section>
+    <Form {...form}>
+      <form
+        id="form-rhf-input"
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="flex-1 space-y-6"
+      >
+        <section className="mb-12 space-y-4">
+          <h1 className="header">Hi there...</h1>
+          <p className="text-dark">Scheduling your first appointment</p>
+        </section>
 
-      <CustomFormField
-        fieldType={FormFieldType.INPUT}
-        control={form.control}
-        name="username"
-        label ="Full Name"
-        placeholder="Enter your full name"
-        iconSrc="/assets/icons/user.svg"
-        iconAlt="User Icon"
-      />
+        <CustomFormField
+          fieldType={FormFieldType.INPUT}
+          control={form.control}
+          name="username"
+          label="Full Name"
+          placeholder="Enter your full name"
+          iconSrc="/assets/icons/user.svg"
+          iconAlt="User Icon"
+        />
 
-    </form>
+        <Button type="submit">Submit</Button>
+      </form>
+    </Form>
   );
 };
 

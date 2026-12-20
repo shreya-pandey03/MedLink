@@ -1,6 +1,6 @@
 "use client";
 
-import { Control, FieldPath, FieldValues } from "react-hook-form";
+import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 import {
   FormControl,
@@ -12,25 +12,34 @@ import {
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { FormFieldType } from "./forms/PatientForm";
 
-type FormFieldType =
-  | "input"
-  | "textarea"
-  | "phoneInput"
-  | "checkbox"
-  | "datePicker"
-  | "select"
-  | "skeleton";
+export enum FormFieldType {
+  INPUT = "input",
+  TEXTAREA = "textarea",
+  PHONE_INPUT = "phoneInput",
+  CHECKBOX = "checkbox",
+  DATE_PICKER = "datePicker",
+  SELECT = "select",
+  SKELETON = "skeleton",
+}
 
 interface CustomProps<T extends FieldValues> {
-  control: Control<any>;
-  name: string;
+  control: Control<T>;
+  name: FieldPath<T>;
   fieldType: FormFieldType;
-  label: string;
+  label?: string;
   placeholder?: string;
   iconSrc?: string;
   iconAlt?: string;
+  disabled?: boolean;
+  dateFormat?: string;
+  showTimeSelect?: boolean;
+  children?: React.ReactNode;
+  renderSkeleton?: (field: any) => React.ReactNode;
+}
+
+const RenderInput = () => {
+  
 }
 
 const CustomFormField = <T extends FieldValues>({
@@ -46,10 +55,19 @@ const CustomFormField = <T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem className="flex-1">
-          {fieldType !==FormFieldType.CHECKBOX && label}
-          <FormLabel>{label}</FormLabel>
+          {fieldType !== FormFieldType.CHECKBOX && label && (
+            <FormLabel>{label}</FormLabel>
+          )}
 
-          
+          <FormControl>
+            {fieldType === FormFieldType.INPUT ? (
+              <Input placeholder={placeholder} {...field} />
+            ) : fieldType === FormFieldType.TEXTAREA ? (
+              <Textarea placeholder={placeholder} {...field} />
+            ) : null}
+          </FormControl>
+
+          <FormMessage />
         </FormItem>
       )}
     />
