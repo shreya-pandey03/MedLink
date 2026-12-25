@@ -38,17 +38,19 @@ interface CustomProps<T extends FieldValues> {
   renderSkeleton?: (field: any) => React.ReactNode;
 }
 
-const RenderInput = () => {
-  
-}
+const RenderField = <T extends FieldValues>({
+  field,
+  props,
+}: {
+  field: any;
+  props: CustomProps<T>;
+}) => {
+  return <Input type="text" placeholder="Enter your full name" />;
+};
 
-const CustomFormField = <T extends FieldValues>({
-  control,
-  name,
-  fieldType,
-  label,
-  placeholder,
-}: CustomProps<T>) => {
+const CustomFormField = <T extends FieldValues>(props: CustomProps<T>) => {
+  const { control, name, label, fieldType } = props;
+
   return (
     <FormField
       control={control}
@@ -59,14 +61,9 @@ const CustomFormField = <T extends FieldValues>({
             <FormLabel>{label}</FormLabel>
           )}
 
-          <FormControl>
-            {fieldType === FormFieldType.INPUT ? (
-              <Input placeholder={placeholder} {...field} />
-            ) : fieldType === FormFieldType.TEXTAREA ? (
-              <Textarea placeholder={placeholder} {...field} />
-            ) : null}
-          </FormControl>
-          <FormMessage />
+          <RenderField field={field} props={props} />
+
+          <FormMessage  className="shad-error"/>
         </FormItem>
       )}
     />
