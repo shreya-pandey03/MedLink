@@ -3,15 +3,12 @@
 import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 import {
-  FormControl,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 
 export enum FormFieldType {
   INPUT = "input",
@@ -38,14 +35,14 @@ interface CustomProps<T extends FieldValues> {
   renderSkeleton?: (field: any) => React.ReactNode;
 }
 
-const RenderField = <T extends FieldValues>({
-  field,
-  props,
-}: {
-  field: any;
-  props: CustomProps<T>;
-}) => {
-  return <Input type="text" placeholder="Enter your full name" />;
+const RenderField = <T extends FieldValues>({field,props,}: {field: any;props: CustomProps<T>;}) => {
+     switch (props.fieldType){
+      case FormFieldType.INPUT:
+      break;
+
+      default:
+        break;
+     }
 };
 
 const CustomFormField = <T extends FieldValues>(props: CustomProps<T>) => {
