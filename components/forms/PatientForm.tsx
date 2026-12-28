@@ -16,6 +16,7 @@ const formSchema = z.object({
       /^[a-zA-Z0-9_]+$/,
       "Username can only contain letters, numbers, and underscores.",
     ),
+      email: z.string().email("Invalid email address"),
 });
 
 const PatientForm = () => {
@@ -23,6 +24,7 @@ const PatientForm = () => {
     resolver: zodResolver(formSchema),
     defaultValues: {
       username: "",
+      email: "",
     },
   });
 
@@ -50,6 +52,16 @@ const PatientForm = () => {
           placeholder="Enter your full name"
           iconSrc="/assets/icons/user.svg"
           iconAlt="User Icon"
+        />
+
+        <CustomFormField
+          fieldType={FormFieldType.INPUT}
+          control={form.control}
+          name="email"
+          label="Email"
+          placeholder="Enter your email"
+          iconSrc="/assets/icons/email.svg"
+          iconAlt="Email Icon"
         />
 
         <Button type="submit">Submit</Button>
