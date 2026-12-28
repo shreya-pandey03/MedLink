@@ -54,7 +54,10 @@ const { fieldType, placeholder, iconSrc , iconAlt } = props;
             />
         )}
         <FormControl>
-          <Input/>
+          <Input 
+          placeholder={placeholder}
+          
+          />
         </FormControl>
       </div>
     )
