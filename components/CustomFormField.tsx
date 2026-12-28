@@ -1,14 +1,16 @@
 "use client";
 
 import type { Control, FieldPath, FieldValues } from "react-hook-form";
-
+import Image from "next/image";
 import {
+  FormControl,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export enum FormFieldType {
   INPUT = "input",
@@ -36,9 +38,26 @@ interface CustomProps<T extends FieldValues> {
 }
 
 const RenderField = <T extends FieldValues>({field,props,}: {field: any;props: CustomProps<T>;}) => {
-     switch (props.fieldType){
+const { fieldType, placeholder, iconSrc , iconAlt } = props;
+
+     switch (fieldType){
       case FormFieldType.INPUT:
-      break;
+    return(
+      <div className="flex rounded-md border border-dark-500 bg-dark-400">
+        {iconSrc && (
+          <Image
+            src={iconSrc}
+            height={24}
+            width={24}
+            alt={iconAlt || "icon"}
+            className="ml-2"
+            />
+        )}
+        <FormControl>
+          <Input/>
+        </FormControl>
+      </div>
+    )
 
       default:
         break;
