@@ -16,7 +16,9 @@ const formSchema = z.object({
       /^[a-zA-Z0-9_]+$/,
       "Username can only contain letters, numbers, and underscores.",
     ),
-      email: z.string().email("Invalid email address"),
+
+  email: z.string().email("Invalid email address"),
+  phone: z.string().min(10, "Enter a valid phone number"),
 });
 
 const PatientForm = () => {
@@ -25,6 +27,7 @@ const PatientForm = () => {
     defaultValues: {
       username: "",
       email: "",
+      phone: "",
     },
   });
 
@@ -62,6 +65,15 @@ const PatientForm = () => {
           placeholder="Enter your email"
           iconSrc="/assets/icons/email.svg"
           iconAlt="Email Icon"
+        />
+
+        <CustomFormField
+          fieldType={FormFieldType.INPUT}
+          control={form.control}
+          name="phone"
+          label="Phone Number"
+          placeholder="(+91) 123-456-7890"
+       
         />
 
         <Button type="submit">Submit</Button>

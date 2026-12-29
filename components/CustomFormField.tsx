@@ -11,6 +11,9 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
+
 
 export enum FormFieldType {
   INPUT = "input",
@@ -37,36 +40,51 @@ interface CustomProps<T extends FieldValues> {
   renderSkeleton?: (field: any) => React.ReactNode;
 }
 
-const RenderField = <T extends FieldValues>({field,props,}: {field: any;props: CustomProps<T>;}) => {
-const { fieldType, placeholder, iconSrc , iconAlt } = props;
+const RenderField = <T extends FieldValues>({
+  field,
+  props,
+}: {
+  field: any;
+  props: CustomProps<T>;
+}) => {
+  const { fieldType, placeholder, iconSrc, iconAlt } = props;
 
-     switch (fieldType){
-      case FormFieldType.INPUT:
-    return(
-      <div className="flex rounded-md border border-dark-500 bg-dark-400">
-        {iconSrc && (
-          <Image
-            src={iconSrc}
-            height={24}
-            width={24}
-            alt={iconAlt || "icon"}
-            className="ml-2"
+  switch (fieldType) {
+    case FormFieldType.INPUT:
+      return (
+        <div className="flex rounded-md border border-dark-500 bg-dark-400">
+          {iconSrc && (
+            <Image
+              src={iconSrc}
+              height={24}
+              width={24}
+              alt={iconAlt || "icon"}
+              className="ml-2"
             />
-        )}
+          )}
+          <FormControl>
+            <Input placeholder={placeholder} {...field} />
+          </FormControl>
+        </div>
+      );
+    case FormFieldType.PHONE_INPUT:
+      return (
         <FormControl>
-          <Input 
-          placeholder={placeholder}
-         {...field}
+          <PhoneInput
+            defaultCountry="IN"
+            international
+            withCountryCallingCode
+            placeholder={placeholder}
+            value={field.value}
+            onChange={field.onChange}
+            className="input-phone"
           />
         </FormControl>
-      </div>
-    )
-
-      default:
-        break;
-     }
+      );
+    default:
+      break;
+  }
 };
-
 
 const CustomFormField = <T extends FieldValues>(props: CustomProps<T>) => {
   const { control, name, label, fieldType } = props;
@@ -83,7 +101,7 @@ const CustomFormField = <T extends FieldValues>(props: CustomProps<T>) => {
 
           <RenderField field={field} props={props} />
 
-          <FormMessage  className="shad-error"/>
+          <FormMessage className="shad-error" />
         </FormItem>
       )}
     />
