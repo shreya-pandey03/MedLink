@@ -10,10 +10,9 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import PhoneInput from "react-phone-number-input";
+import type { E164Number } from "libphonenumber-js/core";
 import "react-phone-number-input/style.css";
-
 
 export enum FormFieldType {
   INPUT = "input",
@@ -59,7 +58,7 @@ const RenderField = <T extends FieldValues>({
               height={24}
               width={24}
               alt={iconAlt || "icon"}
-              className="ml-2"
+              className="ml-2 object-contain"
             />
           )}
           <FormControl>
@@ -67,6 +66,7 @@ const RenderField = <T extends FieldValues>({
           </FormControl>
         </div>
       );
+
     case FormFieldType.PHONE_INPUT:
       return (
         <FormControl>
@@ -74,10 +74,10 @@ const RenderField = <T extends FieldValues>({
             defaultCountry="IN"
             international
             withCountryCallingCode
-            placeholder={placeholder}
+            // countryCallingCodeEditable={false}
+            placeholder="Enter your phone number"
             value={field.value}
             onChange={field.onChange}
-            className="input-phone"
           />
         </FormControl>
       );
