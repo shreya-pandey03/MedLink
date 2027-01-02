@@ -32,7 +32,6 @@ const PatientForm = () => {
   }: z.infer<typeof UserFormValidation>) {
     setIsLoading(true);
     try {
-
       // const userData = { name, email, phone };
       // const user = await createUser(userData);
       // if (user) router.push(`/patient/${user.id}/register`);

@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import PhoneInput from "react-phone-number-input";
-import type { E164Number } from "libphonenumber-js/core";
 import "react-phone-number-input/style.css";
 
 export enum FormFieldType {

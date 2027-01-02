@@ -14,3 +14,4 @@ export const UserFormValidation = z.object({
   phone: z.string().refine((phone) => /^\+?[1-9]\d{1,15}$/.test(phone),
    "Invalid phone number")
 });
+
